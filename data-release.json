@@ -1,6 +1,6 @@
 {
-  "revision": "ba4e03f4-b29e-47ed-b942-0c79aaa80d32",
-  "publishedAt": "2026-12-01T01:29:38.576Z",
+  "revision": "559efdc5-9a4d-4ed6-b761-19648acf381a",
+  "publishedAt": "2026-12-01T01:45:25.534Z",
   "groups": [
     {
       "id": "ad",
@@ -15,9 +15,9 @@
       "id": "t2",
       "name": "Service Level · KVI · O2O",
       "files": 17,
-      "rows": 14451,
+      "rows": 14611,
       "dates": [
-        "2026-11-29"
+        "2026-11-30"
       ]
     },
     {
@@ -157,7 +157,7 @@
     },
     {
       "name": "t2_ao_day.json",
-      "rows": 35
+      "rows": 37
     },
     {
       "name": "t2_ao_dim.json",
@@ -177,7 +177,7 @@
     },
     {
       "name": "t2_oos_today.json",
-      "rows": 237
+      "rows": 273
     },
     {
       "name": "t2_pack.json",
@@ -201,7 +201,7 @@
     },
     {
       "name": "t2_short_by_day.json",
-      "rows": 29
+      "rows": 30
     },
     {
       "name": "t2_short_dept.json",
@@ -213,11 +213,11 @@
     },
     {
       "name": "t2_short_items.json",
-      "rows": 1269
+      "rows": 1306
     },
     {
       "name": "t2_short_lines.json",
-      "rows": 2757
+      "rows": 2841
     },
     {
       "name": "t2_summary.json",
