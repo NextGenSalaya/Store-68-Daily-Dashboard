@@ -255,6 +255,9 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
 .b68-note { padding: 8px 12px 10px; font-size: 12.5px; }
 }
 
+.b68-fresh { flex-basis: 100%; font-size: 13px; color: var(--b-muted); }
+.b68-fresh summary { cursor: pointer; color: var(--b-blue); width: fit-content; }
+.b68-fresh ul { margin: 8px 0 0; padding-left: 20px; }
 /* Keep dense tables readable and narrow screens within the viewport. */
 .b68, .b68 * { box-sizing: border-box; }
 .b68-t th { background: var(--color-panel); }
@@ -329,17 +332,6 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
 <button type="button" id="tab-t3c20" data-page="t3c20 t5shk" aria-current="false">Shrinkage by Code</button>
 </div>
 </div>
-<div class="b68-group">
-<button type="button" class="b68-grp" aria-expanded="true" aria-controls="grp-o2o">
-<span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2M9 20h.01M18 20h.01"></path></svg>O2O &amp; ออนไลน์</span>
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
-</button>
-<div class="b68-menu" id="grp-o2o">
-<button type="button" id="tab-o2o" data-page="o2o t2ao" aria-current="false">O2O ภาพรวม &amp; Orders</button>
-<button type="button" id="tab-t3top" data-page="t3top" aria-current="false">Focus Top 1000 O2O</button>
-<button type="button" id="tab-t2short" data-page="t2short t2pick" aria-current="false">Item Shortage &amp; OOS</button>
-</div>
-</div>
 </nav>
 </aside>
 
@@ -370,6 +362,7 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
 </select>
 </label>
 <button type="button" class="b68-reset" id="f-reset">ล้างตัวกรอง</button>
+<details class="b68-fresh"><summary>วันที่ข้อมูลแต่ละกลุ่ม</summary><ul id="release-groups"><li>กำลังตรวจวันที่ข้อมูล…</li></ul></details>
 <p class="b68-fsum" id="f-sum" aria-live="polite">กำลังแสดง: ช่วงเวลา <b>MTD</b> · Division <b>ทั้งร้าน</b></p>
 </div>
 </header>
@@ -379,7 +372,7 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
       <div class="b68-intro"><h2>ยอดขาย &amp; ลูกค้า</h2>
         <p>ยอดขายและ Margin เทียบ BG และ LY ตามช่วงเวลาที่เลือก ยอดที่ต้องขายต่อวันเพื่อให้ถึง BG และพฤติกรรมลูกค้าแต่ละกลุ่ม · Sheet Dashboard · ตาราง Customer ไม่แยก Division</p></div>
       <div class="b68-cards six" id="cards-sales"></div>
-<div class="b68-panel"><div class="b68-band">รายการที่ต้องติดตาม</div><ul class="b68-watch" id="sales-watch" aria-live="polite"></ul></div>
+<div class="b68-panel"><div class="b68-band">สิ่งที่ต้องติดตาม · <span class="pl">MTD</span></div><ul class="b68-watch" id="sales-watch" aria-live="polite"></ul></div>
       <div class="b68-cols">
         <div class="b68-panel">
           <div class="b68-band">Sales Table · <span class="pl">MTD</span> (บาท)</div>
@@ -1729,7 +1722,17 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
     $('#up-at').textContent = new Intl.DateTimeFormat('th-TH-u-ca-gregory', {
       dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok'
     }).format(date) + ' น.';
-  }).catch(() => { $('#up-at').textContent = 'ไม่ทราบวันที่'; });
+    $('#release-groups').replaceChildren(...(release.groups || []).map(group => {
+      const li = document.createElement('li');
+      const dates = (group.dates || []).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d));
+      li.textContent = group.name + ': ' + (dates.length ? dates.join(', ') : 'ไม่ระบุวันที่รายงาน');
+      return li;
+    }));
+    if (!release.groups?.length) $('#release-groups').textContent = 'ไม่พบวันที่แยกตามกลุ่ม';
+  }).catch(() => {
+    $('#up-at').textContent = 'ไม่ทราบวันที่';
+    $('#release-groups').textContent = 'ตรวจวันที่อัปโหลดไม่ได้ กรุณาโหลดหน้าใหม่';
+  });
 
   $$('.b68-menu button').forEach((b) => b.addEventListener('click', () => goTo(b.id.slice(4), true)));
   $$('.b68-grp').forEach((g) => g.addEventListener('click', () => {
@@ -1787,6 +1790,13 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
   const divLabel = () => (division() === 'ALL' ? 'ทั้งร้าน' : division());
 
   // ----- 1. ยอดขาย & ลูกค้า
+  // Average bill growth = sales growth divided by transaction growth (same period).
+  function invoiceAverageChange(row) {
+    if (![row.sales, row.invoices, row.sales_sply, row.invoices_sply].every(Number.isFinite)
+      || row.sales < 0 || row.invoices <= 0 || row.sales_sply <= -100 || row.invoices_sply <= -100) return null;
+    return ((1 + row.sales_sply / 100) / (1 + row.invoices_sply / 100) - 1) * 100;
+  }
+
   function drawSales(p) {
     const cp = p === 'WTD' ? 'WTD' : 'MTD';
     const dv = division() === 'ALL' ? 'Total' : division();
@@ -1809,18 +1819,20 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
         { label: 'LY', v: n2(mt.ly) + '%', src: 'margin', field: 'ly', where: `key=${key}` },
         { label: 'vs LY', v: sg(mt.var_ly) + ' pt', cls: tone(mt.var_ly), src: 'margin', field: 'var_ly', where: `key=${key}` },
         { label: 'vs Budget', v: sg(mt.var_budget) + ' pt', cls: tone(mt.var_budget), src: 'margin', field: 'var_budget', where: `key=${key}` }] },
-      { title: 'ต้องขายต่อวันให้ถึง BG · เดือนนี้ (บาท)', v: n0(dt.need_day), cls: dt.avg_day >= dt.need_day ? 'up' : 'down', src: 'need_baht', field: 'need_day', where: `key=${dv}`, subs: [
-        { label: 'ขายได้เฉลี่ย/วัน', v: n0(dt.avg_day), src: 'need_baht', field: 'avg_day', where: `key=${dv}` },
-        { label: 'BG ต่อวัน', v: n0(dt.budget_day), src: 'need_baht', field: 'budget_day', where: `key=${dv}` }] },
       { title: `จำนวนบิล (TC) · ${cp} · ทั้งร้าน`, v: n0(ct.invoices), src: 'cust_baht', field: 'invoices', where: `key=${cp}|Total`, subs: [
-        { label: '%SPLY', v: pc(ct.invoices_sply), cls: tone(ct.invoices_sply), src: 'cust_baht', field: 'invoices_sply', where: `key=${cp}|Total` },
-        { label: 'Active', v: n0(ct.active), src: 'cust_baht', field: 'active', where: `key=${cp}|Total` },
-        { label: 'Visit/คน', v: n2(ct.visits), src: 'cust_baht', field: 'visits', where: `key=${cp}|Total` }] },
+        { label: 'vs LY', v: pc(ct.invoices_sply), cls: tone(ct.invoices_sply), src: 'cust_baht', field: 'invoices_sply', where: `key=${cp}|Total` },
+        { label: 'ลูกค้า Active', v: n0(ct.active), src: 'cust_baht', field: 'active', where: `key=${cp}|Total` },
+        { label: 'ลูกค้า vs LY', v: pc(ct.active_sply), cls: tone(ct.active_sply), src: 'cust_baht', field: 'active_sply', where: `key=${cp}|Total` },
+        { label: 'มาซื้อ/คน', v: n2(ct.visits), src: 'cust_baht', field: 'visits', where: `key=${cp}|Total` }] },
 
       { title: `ยอดเฉลี่ยต่อบิล · ${cp} · ทั้งร้าน (บาท)`,
         v: Number.isFinite(ct.sales) && ct.invoices > 0 ? n0(ct.sales / ct.invoices) : '—',
-        subs: [{ label: 'คำนวณจาก', v: 'ยอดขาย ÷ จำนวนบิล' },
+        subs: [{ label: 'vs LY (คำนวณ)', v: pc(invoiceAverageChange(ct)), cls: tone(invoiceAverageChange(ct)) },
+          { label: 'คำนวณจาก', v: 'ยอดขาย ÷ จำนวนบิล' },
           { label: 'ขอบเขต', v: `Customer · ${cp} · ทั้งร้าน` }] },
+      { title: 'ต้องขายต่อวันให้ถึง BG · เดือนนี้ (บาท)', v: n0(dt.need_day), cls: dt.avg_day >= dt.need_day ? 'up' : 'down', src: 'need_baht', field: 'need_day', where: `key=${dv}`, subs: [
+        { label: 'ขายได้เฉลี่ย/วัน', v: n0(dt.avg_day), src: 'need_baht', field: 'avg_day', where: `key=${dv}` },
+        { label: 'BG ต่อวัน', v: n0(dt.budget_day), src: 'need_baht', field: 'budget_day', where: `key=${dv}` }] },
     ]);
 
 
@@ -1834,8 +1846,14 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
     });
     if (finite(ct.visits_sply) && ct.visits_sply < 0)
       watch.push(`ทั้งร้าน · ${cp}: ความถี่ซื้อเทียบ LY ${pc(ct.visits_sply, 1)}`);
-    if (finite(mt.var_budget) && mt.var_budget < 0)
-      watch.push(`${divLabel()} · ${PL[p]}: Front Margin ต่ำกว่า BG ${n2(Math.abs(mt.var_budget))} จุดเปอร์เซ็นต์`);
+    (sd || []).filter(r => r.period === p && r.division !== 'Total' && (division() === 'ALL' || r.division === division())).forEach(r => {
+      if (finite(r.diff_ly) && r.diff_ly < 0)
+        watch.push(`${r.division} · ${PL[p]}: ยอดขายต่ำกว่า LY ${n0(Math.abs(r.diff_ly))} บาท (${pc(r.pct_ly, 1)})`);
+    });
+    (md || []).filter(r => r.period === p && r.division !== 'Total' && (division() === 'ALL' || r.division === division())).forEach(r => {
+      if (finite(r.var_budget) && r.var_budget < 0)
+        watch.push(`${r.division} · ${PL[p]}: Front Margin ต่ำกว่า BG ${n2(Math.abs(r.var_budget))} จุดเปอร์เซ็นต์`);
+    });
     const list = $('#sales-watch');
     list.replaceChildren(...(watch.length ? watch : ['ไม่พบรายการต่ำกว่าเป้าจากข้อมูลที่โหลดได้ในขอบเขตนี้']).map(text => {
       const li = document.createElement('li'); li.textContent = text;

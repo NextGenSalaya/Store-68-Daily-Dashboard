@@ -12,9 +12,12 @@ Dashboard ประจำวันของ Makro สาขา 68 Salaya (Distri
 | Stock & Order | Stock & Stock Days, Stock ใกล้หมด & ติดลบ, Over Stock & On Order, Aging NBS & Clearance, Top Items & Item List |
 | Service Level · KVI | Service level, KVI · OB · Makro Mail Monitoring, KVI Price Survey List, Pack & Component |
 | Shrinkage | Shrinkage ภาพรวม & แผนก, Shrinkage by Code |
-| O2O | O2O ภาพรวม & Orders, Focus Top 1000 O2O, Item Shortage & OOS |
 
 ## อัปเดตข้อมูลทุกวัน
+
+เมนูหลักอ้างอิง Claude Artifact ที่ตรวจเมื่อ 4 ธันวาคม 2026 (ไม่มีหมวด O2O ในเมนูหลัก) ข้อมูลบนเว็บใช้ JSON จากการอัปโหลด Excel ล่าสุด ไม่ใช้ตัวเลขเก่าที่แสดงใน Claude เปิด **วันที่ข้อมูลแต่ละกลุ่ม** เพื่อดูวันที่รายงานของแต่ละแหล่ง ส่วนวันที่อัปโหลดล่าสุดแสดงตามเวลาไทย
+
+การ์ดลูกค้าแสดงจำนวนบิล ลูกค้า Active และค่าเฉลี่ยต่อบิลพร้อมเทียบ LY โดยการเปลี่ยนแปลงค่าเฉลี่ยต่อบิลคำนวณจาก `(1 + sales_sply/100) / (1 + invoices_sply/100) - 1` เป็นค่าประมาณจากเปอร์เซ็นต์ในไฟล์ต้นฉบับ รายการติดตามรวมยอดขายต่ำกว่า BG/LY และ Margin ต่ำกว่า BG แยก Division ตามตัวกรอง
 
 ### ผ่านหน้าเว็บ
 
