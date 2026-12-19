@@ -1,5 +1,5 @@
 """Topic 5 of the Store 68 Daily Board: stock days, stock MU, aging & NBS, Top 1000 / 50 FF, sales by category,
-sale by item, top drop customers, shrinkage by code, last sales 3 days, negative stock, gone forever & discontinue,
+sale by item, top drop customers, shrinkage by code, last sales 3 days, negative stock,
 soft-serve / rotisserie sales. Reads the 18 source files from anywhere under this folder.
 
 Customer names and numbers (Top drop Customer) go only to data_private/t5_drop_cust.json, for the private claude.ai
@@ -386,47 +386,6 @@ for r in sheet(f, "Adj").iter_rows(min_row=2, max_col=15, values_only=True):
     o["lines"] += 1; o["qty"] = round(o["qty"] + (num(r[12]) or 0), 2); o["value"] = round(o["value"] + (num(r[13]) or 0), 2)
 # the page does not show adjustments yet; they are summed only so the sheet is checked to read cleanly
 print(f"t5_neg_adj: {len(adj)} groups (not saved)")
-
-# ---------- Gone Forever / Discontinue ----------
-
-
-def gone(f, prefix, sheets):
-    ws = sheet(f, "Summary")
-    sm = []
-    for r in ws.iter_rows(min_row=7, max_row=12, max_col=11, values_only=True):
-        if txt(r[0]):
-            u = txt(r[0]).upper()
-            k = ("ALL" if u == "TOTAL" else "NON FOOD" if u.startswith("NON") else "DRY FOOD" if u == "DRY FOOD" else
-                 "FRESH FOOD" if u.startswith("FRESH") else txt(r[0]))
-            sm.append({"key": k, "division": k, "start_qty": rnd(r[1]), "start_amt": rnd(r[2]), "now_qty": rnd(r[3]), "now_amt": rnd(r[4]),
-                       "var_qty": rnd(r[5]), "var_amt": rnd(r[6]), "pct_qty": pct(r[7]), "pct_amt": pct(r[8]), "sales_qty": rnd(r[9]), "sales_amt": rnd(r[10])})
-    save(prefix + "_sum", sm)
-    items, daily = {}, defaultdict(lambda: [0.0, 0.0])
-    for s in sheets:
-        rows = list(sheet(f, s).iter_rows(min_row=4, max_col=71, values_only=True))
-        dates = rows[0]
-        for r in rows[1:]:
-            if not txt(r[2]) or num(r[2]) is None:
-                continue
-            k = code(r[2])
-            if k in items:
-                continue
-            q = a = 0.0; last = None
-            for c in range(7, 69, 2):
-                dq, da = num(r[c]) or 0, num(r[c + 1]) or 0
-                dd = day(dates[c])
-                if dd and (dq or da):
-                    q += dq; a += da; last = dd
-                    daily[dd][0] += dq; daily[dd][1] += da
-            items[k] = {"key": k, "div_code": txt(r[0]), "division": div_of(r[1]), "dept": code(r[1]), "item": k, "desc": txt(r[3]),
-                        "on_order": rnd(r[4]), "stock_qty": rnd(r[5]), "stock_amt": rnd(r[6]), "sales_qty": round(q, 2),
-                        "sales_amt": round(a, 2), "last_sale": last}
-    save(prefix + "_items", list(items.values()))
-    save(prefix + "_day", [{"key": d, "date": d, "qty": round(v[0], 2), "amount": round(v[1], 2)} for d, v in sorted(daily.items())])
-
-
-gone(find("ST68 Gone Forever Sales*.xlsx"), "t5_gone", ["Gone Forever FF", "Gone Forever DF", "Gone Forever NF"])
-gone(find("ST68 Sales Discontinue.xlsx"), "t5_disc", ["Discontinue"])
 
 # ---------- Soft-serve & Rotisserie ----------
 ws = sheet(find("St.68 Soft-servers Rotisserie*.xlsx"), "Sum")
