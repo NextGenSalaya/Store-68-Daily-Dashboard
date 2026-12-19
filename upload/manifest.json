@@ -40,32 +40,19 @@
     },
     {
       "id": "t2",
-      "name": "Service Level · KVI · O2O",
+      "name": "Service Level · KVI",
       "script": "build_topic2.py",
       "patterns": [
         "1.KVI Stock Monitoring*.xlsx",
         "2.OB Stock Monitoring*.xlsx",
         "3.Mmail Stock Monitoring*.xlsx",
-        "4.ใบสรุป KVI-OB-MMail*.xlsx",
-        "3.%Item Shortage MTD*.xlsx"
+        "4.ใบสรุป KVI-OB-MMail*.xlsx"
       ],
       "outputs": [
-        "t2_ao_day.json",
-        "t2_ao_dim.json",
         "t2_items.json",
         "t2_kvi_list.json",
         "t2_meta.json",
-        "t2_oos_today.json",
         "t2_pack.json",
-        "t2_pick_dept.json",
-        "t2_pick_items.json",
-        "t2_pick_month.json",
-        "t2_short_breakdown.json",
-        "t2_short_by_day.json",
-        "t2_short_dept.json",
-        "t2_short_div.json",
-        "t2_short_items.json",
-        "t2_short_lines.json",
         "t2_summary.json"
       ]
     },
@@ -129,8 +116,6 @@
         "Shrinkage_by_code_by_Div_MTD.xlsx",
         "ST.68 Last Sales (3 Day)*.xlsx",
         "St68 Negative stock.xlsx",
-        "ST68 Gone Forever Sales*.xlsx",
-        "ST68 Sales Discontinue.xlsx",
         "St.68 Soft-servers Rotisserie*.xlsx",
         "ST.68 CentralReplenishmentList_Report*.xlsx"
       ],
@@ -140,14 +125,8 @@
         "t5_cat_cat.json",
         "t5_cat_cls.json",
         "t5_cat_div.json",
-        "t5_disc_day.json",
-        "t5_disc_items.json",
-        "t5_disc_sum.json",
         "t5_drop_item.json",
         "t5_drop_type.json",
-        "t5_gone_day.json",
-        "t5_gone_items.json",
-        "t5_gone_sum.json",
         "t5_last3.json",
         "t5_last3_sum.json",
         "t5_meta.json",
@@ -441,18 +420,6 @@
       "profit_pct",
       "stock"
     ],
-    "t2_ao_day.json": [
-      "day",
-      "orders",
-      "amount"
-    ],
-    "t2_ao_dim.json": [
-      "key",
-      "dim",
-      "value",
-      "orders",
-      "amount"
-    ],
     "t2_items.json": [
       "key",
       "list",
@@ -488,24 +455,6 @@
       "key",
       "period"
     ],
-    "t2_oos_today.json": [
-      "key",
-      "hour",
-      "section",
-      "division",
-      "reason",
-      "status",
-      "item",
-      "desc",
-      "short",
-      "plan",
-      "dept",
-      "shelf",
-      "channel",
-      "slot",
-      "wait",
-      "floor_reason"
-    ],
     "t2_pack.json": [
       "key",
       "group",
@@ -521,64 +470,6 @@
       "comp_price",
       "dms",
       "flag"
-    ],
-    "t2_pick_dept.json": [
-      "key",
-      "dept",
-      "division",
-      "reason",
-      "count"
-    ],
-    "t2_pick_items.json": [
-      "key",
-      "item",
-      "desc",
-      "division",
-      "count",
-      "short"
-    ],
-    "t2_pick_month.json": [
-      "key",
-      "month",
-      "reason",
-      "count"
-    ],
-    "t2_short_breakdown.json": [
-      "key",
-      "dim",
-      "value",
-      "lines",
-      "short"
-    ],
-    "t2_short_by_day.json": [
-      "day",
-      "lines"
-    ],
-    "t2_short_dept.json": [
-      "dept",
-      "orders"
-    ],
-    "t2_short_div.json": [
-      "division",
-      "orders"
-    ],
-    "t2_short_items.json": [
-      "item",
-      "desc",
-      "total",
-      "last7"
-    ],
-    "t2_short_lines.json": [
-      "item",
-      "desc",
-      "division",
-      "ordered",
-      "shipped",
-      "short",
-      "pct",
-      "reason",
-      "day",
-      "key"
     ],
     "t2_summary.json": [
       "key",
@@ -958,40 +849,6 @@
       "y_var_ly",
       "y_pct_ly"
     ],
-    "t5_disc_day.json": [
-      "key",
-      "date",
-      "qty",
-      "amount"
-    ],
-    "t5_disc_items.json": [
-      "key",
-      "div_code",
-      "division",
-      "dept",
-      "item",
-      "desc",
-      "on_order",
-      "stock_qty",
-      "stock_amt",
-      "sales_qty",
-      "sales_amt",
-      "last_sale"
-    ],
-    "t5_disc_sum.json": [
-      "key",
-      "division",
-      "start_qty",
-      "start_amt",
-      "now_qty",
-      "now_amt",
-      "var_qty",
-      "var_amt",
-      "pct_qty",
-      "pct_amt",
-      "sales_qty",
-      "sales_amt"
-    ],
     "t5_drop_item.json": [
       "key",
       "division",
@@ -1015,40 +872,6 @@
       "ly",
       "var",
       "lost"
-    ],
-    "t5_gone_day.json": [
-      "key",
-      "date",
-      "qty",
-      "amount"
-    ],
-    "t5_gone_items.json": [
-      "key",
-      "div_code",
-      "division",
-      "dept",
-      "item",
-      "desc",
-      "on_order",
-      "stock_qty",
-      "stock_amt",
-      "sales_qty",
-      "sales_amt",
-      "last_sale"
-    ],
-    "t5_gone_sum.json": [
-      "key",
-      "division",
-      "start_qty",
-      "start_amt",
-      "now_qty",
-      "now_amt",
-      "var_qty",
-      "var_amt",
-      "pct_qty",
-      "pct_amt",
-      "sales_qty",
-      "sales_amt"
     ],
     "t5_last3.json": [
       "key",
