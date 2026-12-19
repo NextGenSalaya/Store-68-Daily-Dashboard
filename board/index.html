@@ -135,6 +135,56 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
 .b68-watch li { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--b-line); }
 .b68-watch li::before { content: "!"; flex: none; width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: var(--b-down); transform: translateY(2px); }
 .b68-watch li.ok::before { content: "✓"; background: var(--b-up); }
+.b68-watch.one { grid-template-columns: 1fr; }
+.b68-watch li.warn::before { background: #e89a00; }
+.b68-watch li small { display: block; color: var(--b-muted); font-size: 12.5px; }
+.b68-cards.hm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .b68-cards.hm { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .b68-cards.hm { grid-template-columns: 1fr; } }
+.b68-card.st { border-left: 5px solid var(--sc); }
+.st.bad { --sc: var(--b-down); } .st.warn { --sc: #e89a00; } .st.good { --sc: var(--b-up); } .st.info { --sc: var(--b-blue); }
+.b68-card .bdg { position: absolute; top: 14px; right: 14px; font-size: 11.5px; font-weight: 700; color: var(--sc); background: color-mix(in srgb, var(--sc) 12%, transparent); padding: 1px 8px; border-radius: 99px; }
+.b68-card.st h3 { padding-right: 76px; }
+.b68-card svg.sp { width: 100%; height: 30px; margin-top: 6px; }
+.hm-ch { position: relative; height: 270px; padding: 8px 12px 4px; }
+.hm-ch svg { width: 100%; height: 100%; display: block; }
+.hm-ch text { font-size: 11.5px; fill: var(--b-muted); }
+.hm-find { padding: 14px 18px 18px; }
+.hm-find input { width: 100%; max-width: none; font-size: 15px; padding: 10px 14px; }
+.hm-res { display: grid; grid-template-columns: minmax(240px, 2fr) 3fr; gap: 14px; margin-top: 12px; }
+@media (max-width: 860px) { .hm-res { grid-template-columns: 1fr; } }
+.hm-list { max-height: 380px; overflow: auto; border: 1px solid var(--b-line); border-radius: 10px; }
+.hm-list button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--b-line); background: none; font: inherit; padding: 8px 12px; cursor: pointer; color: inherit; }
+.hm-list button:hover, .hm-list button[aria-selected="true"] { background: color-mix(in srgb, var(--b-blue) 9%, transparent); }
+.hm-list small, .hm-item .s { display: block; color: var(--b-muted); font-size: 12.5px; }
+.hm-item { border: 1px solid var(--b-line); border-radius: 10px; padding: 14px; }
+.hm-item h3 { margin: 0; font-size: 17px; }
+.hm-kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.hm-kv div { background: var(--b-ground); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; color: var(--b-muted); }
+.hm-kv b { display: block; font-size: 16px; color: var(--b-ink); }
+.hm-fl { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.hm-fl span { font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 99px; color: var(--sc); background: color-mix(in srgb, var(--sc) 12%, transparent); }
+.hm-empty { padding: 18px; text-align: center; color: var(--b-muted); }
+/* raised cards on every page, in the board's navy and white: navy menu, white cards and panels that lift on hover */
+.b68 .b68-side { background: linear-gradient(180deg, #144685, #0d3262); }
+.b68 .b68-menu button[aria-current="true"] { box-shadow: 0 3px 8px -2px rgb(0 0 0 / .35); }
+.b68 .b68-top { position: static; }
+.b68 .b68-card, .b68 .b68-panel { border-radius: 16px; box-shadow: 0 1px 2px rgb(16 59 112 / .06), 0 10px 22px -14px rgb(16 59 112 / .35); }
+.b68 .b68-card { padding: 18px 18px 14px; transition: transform .28s cubic-bezier(.2, .8, .2, 1), box-shadow .28s, border-color .2s; }
+.b68 .b68-card.go:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--b-blue) 45%, transparent);
+box-shadow: 0 2px 4px rgb(16 59 112 / .06), 0 18px 30px -14px rgb(16 59 112 / .4); }
+.b68 .b68-card.st { border-left: 1px solid var(--b-line); }
+.b68 .b68-card.st::before { content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 3px; border-radius: 0 0 4px 4px; background: var(--sc); }
+.b68 .b68-card h3 { display: flex; align-items: center; gap: 10px; }
+.b68 .b68-card .ico { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff;
+background: linear-gradient(150deg, #1d5fb8, #103b70); box-shadow: 0 4px 8px -3px rgb(16 59 112 / .5); }
+.b68 .b68-card .ico svg { width: 18px; height: 18px; }
+.b68 .b68-card.st .v { margin-top: 10px; }
+.b68 .b68-card .bdg { position: static; align-self: flex-start; margin-bottom: 10px; }
+.b68 .b68-card.st h3 { padding-right: 0; }
+.b68 .b68-card .bdg::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: var(--sc); }
+.b68 .b68-up { box-shadow: 0 6px 14px -6px rgb(22 119 255 / .6); }
+@media (max-width: 760px) { .b68 .b68-card { padding: 12px; border-radius: 14px; } .b68 .b68-card.go:hover { transform: none; } }
 .b68-t td.b68-empty { text-align: center; padding: 22px 12px; color: var(--b-muted); background: none !important; }
 /* phone: the menu folds into one bar at the top; tapping it opens the full menu */
 @media (max-width: 760px) {
@@ -176,7 +226,19 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
 .b68-t td.wrap { min-width: 10rem; }
 .b68-note { padding: 8px 12px 10px; font-size: 12.5px; }
 }
-
+.hm-unit { font-size:.45em; font-weight:500; margin-left:6px; }
+#home-chart { overflow-x:auto; padding:8px; }
+#home-chart svg { display:block; font-size:12px; fill:var(--b-muted); }
+#home-tasks button { font:inherit; background:none; color:inherit; border:0; text-align:left; cursor:pointer; padding:3px; width:100%; }
+#home-tasks button:hover { color:var(--b-blue); }
+#home-more { margin:0 14px 10px; }
+.hm-key { margin:12px 16px 0; font-size:13px; color:var(--b-muted); }
+.hm-key b { font-weight:600; margin-right:12px; white-space:nowrap; }
+.b68-wrap { scroll-margin-top:114px; }
+.b68-wrap:focus { outline:2px solid var(--b-blue); outline-offset:-2px; }
+.hm-find .hm-item, .hm-find .hm-list { min-width:0; overflow-wrap:anywhere; }
+@media (max-width:560px) { .hm-kv { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (prefers-reduced-motion:reduce) { .b68 .b68-card.go:hover { transform:none; } }
 .b68-fresh { flex-basis: 100%; font-size: 13px; color: var(--b-muted); }
 .b68-fresh summary { cursor: pointer; color: var(--b-blue); width: fit-content; }
 .b68-fresh ul { margin: 8px 0 0; padding-left: 20px; }
@@ -203,7 +265,8 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
 </button>
 <div class="b68-menu" id="grp-sales">
-<button type="button" id="tab-sales" data-page="sales" aria-current="true">ยอดขาย &amp; ลูกค้า</button>
+<button type="button" id="tab-home" data-page="home" aria-current="true">ภาพรวมวันนี้</button>
+<button type="button" id="tab-sales" data-page="sales" aria-current="false">ยอดขาย &amp; ลูกค้า</button>
 <button type="button" id="tab-category" data-page="category t5cat items" aria-current="false">Category, Class &amp; สินค้า</button>
 <button type="button" id="tab-t5item" data-page="t5item" aria-current="false">Sale by Item &amp; Top Drop Customer</button>
 <button type="button" id="tab-t3ff" data-page="t3ff t5top50 t3c52" aria-current="false">Fresh Food Sale &amp; Top 50</button>
@@ -219,7 +282,8 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
 <button type="button" id="tab-stock" data-page="stock t5stock" aria-current="false">Stock &amp; Stock Days</button>
 <button type="button" id="tab-t5mu" data-page="t5mu t5watch" aria-current="false">Stock ใกล้หมด &amp; ติดลบ</button>
 <button type="button" id="tab-t4over" data-page="t4over t4floor" aria-current="false">Over Stock &amp; On Order</button>
-<button type="button" id="tab-t5aging" data-page="t5aging t5gone" aria-current="false">Aging, NBS &amp; Clearance</button>
+<button type="button" id="tab-t5aging" data-page="t5aging" aria-current="false">Aging, NBS &amp; Clearance</button>
+<button type="button" id="tab-t3top" data-page="t3top" aria-current="false">Focus Top 1000 ตาม Division</button>
 <button type="button" id="tab-t5top" data-page="t5top t3il" aria-current="false">Top Items &amp; Item List</button>
 </div>
 </div>
@@ -288,6 +352,27 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
 <p class="b68-fsum" id="f-sum" aria-live="polite">กำลังแสดง: ช่วงเวลา <b>MTD</b> · Division <b>ทั้งร้าน</b></p>
 </div>
 </header>
+
+    <section class="b68-page" id="home" data-page="home" hidden>
+      <div class="b68-intro"><h2>ภาพรวมวันนี้</h2><p id="home-say">กำลังตรวจข้อมูลทั้งร้าน…</p></div>
+      <div class="b68-cards hm" id="cards-home"></div>
+      <div class="b68-panel"><div class="b68-band">สิ่งที่ต้องทำวันนี้</div>
+        <ul class="b68-watch" id="home-tasks"></ul>
+        <button class="b68-reset" id="home-more" type="button" aria-controls="home-tasks" hidden></button>
+        <details class="b68-note b68-fresh"><summary>เกณฑ์แจ้งเตือนของหน้านี้</summary>
+          เร่งด่วนเมื่อยอดขายต่ำกว่า BG ตั้งแต่ 10% ต้องเร่งยอดต่อวันตั้งแต่ 10% Margin ต่ำกว่า BG ตั้งแต่ 1 จุดเปอร์เซ็นต์ หรือ Shrinkage แย่กว่างบตั้งแต่ 0.2 จุดเปอร์เซ็นต์ หากผิดเป้าน้อยกว่านี้ให้เฝ้าระวัง
+          <br>Service Level ต่ำกว่า 95% เร่งด่วน ตั้งแต่ 95% ถึงต่ำกว่า 98% เฝ้าระวัง รายการติดลบที่ยังไม่ปรับ สินค้า Top 1000 ที่หมดและไม่มี Order หรือ Aging Critical / Obsolete ที่ค้างอยู่ถือว่าเร่งด่วน
+          <br>จำนวนเรื่องด้านบนนับจากการ์ด รายการงานด้านล่างแยกยอดขายราย Division เพิ่มเติม
+        </details>
+      </div>
+      <div class="b68-panel"><div class="b68-band">ยอดขายรายวันเทียบ BG (พันบาท)</div>
+        <div class="hm-key"><b style="color:var(--b-cy)">■ ต่ำกว่า BG</b><b style="color:var(--b-up)">■ ถึง BG</b><b style="color:var(--b-down)">━ BG</b> เฉพาะ 21 วันที่มีรายงานล่าสุด</div>
+        <div class="hm-key" id="home-readout" aria-live="polite"></div><div id="home-chart"></div></div>
+      <div class="b68-panel"><div class="b68-band">ค้นหาสินค้า</div>
+        <div class="hm-find"><input class="b68-select" id="home-q" type="search" placeholder="พิมพ์รหัสหรือชื่อสินค้า เช่น 917858 หรือ แซลมอน" autocomplete="off" aria-label="ค้นหาสินค้า">
+          <div class="hm-res"><div class="hm-list" id="home-list"></div><div class="hm-item" id="home-item" aria-live="polite"></div></div>
+        </div></div>
+    </section>
 
     <!-- 1. ยอดขาย & ลูกค้า -->
     <section class="b68-page" id="sales" data-page="sales">
@@ -1389,7 +1474,9 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
     else delete el.dataset.where;
   };
   function cards(sel, list) {
-    $(sel).replaceChildren(...list.map((c) => {
+    const tables = ['tb-sales','tb-sales','tb-margin','tb-cust','tb-cust','tb-need'];
+    $(sel).replaceChildren(...list.map((c,i) => {
+      if (sel==='#cards-sales' && tables[i]) c={...c,go:()=>revealPanel(tables[i])};
       const box = document.createElement('div'); box.className = 'b68-card';
       const h = document.createElement('h3'); h.textContent = c.title;
       const v = document.createElement('div'); v.className = 'v' + (c.txt ? ' txt' : ''); v.textContent = c.v;
@@ -1409,7 +1496,7 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
         box.classList.add('go'); box.tabIndex = 0; box.setAttribute('role', 'button');
         box.addEventListener('click', c.go);
         box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.go(); } });
-        const p = document.createElement('div'); p.className = 's go-hint'; p.textContent = 'กดเพื่อดูรายการ ▸'; box.append(p);
+        const p = document.createElement('div'); p.className = 's go-hint'; p.textContent = sel==='#cards-sales'?'กดเพื่อดูรายละเอียด ▸':'กดเพื่อดูรายการ ▸'; box.append(p);
       }
       return box;
     }));
@@ -1619,6 +1706,7 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
     $('#page-name').textContent = btn.textContent.trim();
     $('#topic-name').textContent = btn.closest('.b68-group').querySelector('.b68-grp span').textContent;
     // Date Period only matters on pages that read it (Shrinkage and O2O files are MTD only)
+    $('.b68-filters').hidden = page === 'home';
     $('#f-period-wrap').hidden = pages.every((pg) => /^t\d/.test(pg) || pg === 'shrink' || pg === 'o2o');
     $('#m-page').textContent = `${$('#topic-name').textContent} · ${btn.textContent.trim()}`;
     showMenu(false);
@@ -3122,6 +3210,225 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
     });
   }
 
+  // Store-wide overview. All values are read from the same reports as their detail pages.
+  const homeIcons = [
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2\"></path></svg>",
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4\"></path></svg>",
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z\"></path></svg>",
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 5L5 19M7 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM17 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z\"></path></svg>",
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7l6 6 4-4 8 8M21 11v6h-6\"></path></svg>",
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"></path></svg>",
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18v12H3zM3 6l9 7 9-7\"></path></svg>",
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l10 18H2zM12 10v4M12 17v.5\"></path></svg>",
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10\"></path></svg>",
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2\"></path></svg>",
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 3h10v3l-5 6-5-6zM7 21h10v-3l-5-6-5 6z\"></path></svg>",
+    "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6\"></path></svg>"
+];
+  const labelsHome = {bad:'ต้องดูด่วน',warn:'เฝ้าระวัง',good:'ตามเป้า',info:'ข้อมูล'};
+  const gradeHome = (gap, limit) => !Number.isFinite(gap) ? 'info' : gap >= limit ? 'bad' : gap > 0 ? 'warn' : 'good';
+  function revealPanel(id) {
+    const panel = document.getElementById(id)?.closest('.b68-wrap');
+    if (!panel) return;
+    panel.tabIndex = -1;
+    panel.focus({preventScroll:true});
+    panel.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
+  function openHomeDetail(link, table, period='MTD', div='ALL') {
+    dash.setParams({period,div});
+    if (link === 'service') pick.t2view='ทุกรายการ';
+    if (link === 'shrink') Object.assign(pick,{shk:'MTD',shkbdiv:'ALL',shkbdept:'ทั้งหมด',shkbst:'ทั้งหมด'});
+    goTo(link,true);
+    if (table) requestAnimationFrame(()=>revealPanel(table));
+  }
+  let allTasks = false;
+  function drawHome() {
+    const get = id => ok(id) || [];
+    const kpi = Object.fromEntries(get('kpi').map(r=>[r.metric,r.value]));
+    const sales = get('sales');
+    const m = sales.find(r=>r.key==='MTD|Total'), d = sales.find(r=>r.key==='Daily|Total');
+    const need = get('daily_need').find(r=>r.division==='Total');
+    const uplift = need?.avg_day>0 && Number.isFinite(need.need_day) ? 100*(need.need_day/need.avg_day-1) : null;
+    const margin = get('margin').find(r=>r.key==='MTD|Total');
+    const shrink = get('shrink_budget').find(r=>r.key==='MTD|Total Fresh');
+    const levels = get('t2_summary').filter(r=>r.view==='ทุกรายการ' && r.division==='Total');
+    const negs = get('t5_neg_sum'), neg = negs.find(r=>r.section==='Total');
+    const tops = get('t3_top_sum'), top = tops.find(r=>r.division==='ALL');
+    const days = get('t5_sd_div'), stockDays = days.find(r=>r.division==='ALL');
+    const aging = get('aging_status').filter(r=>['Critical','Obsolete','Obselete'].includes(r.status));
+    const count = aging.reduce((n,r)=>n+r.items,0), cost = aging.reduce((n,r)=>n+r.stock_k,0);
+    const history = new Map(get('sales_history').map(r=>[r.date,r]));
+    const date = kpi['Data date'];
+    if (date && d && m) history.set(date,{date,actual:d.actual,budget:d.budget,mtd:m.actual});
+    const series = [...history.values()].filter(r=>!date || r.date<=date).sort((a,b)=>a.date.localeCompare(b.date)).slice(-21);
+    const cards = [], jobs = [];
+    const add = (title, value, unit, note, status, destination, trend) => {
+      const valid = value!=null;
+      const state = valid ? status : 'info';
+      const drill = ()=>openHomeDetail(...destination);
+      const ico = el('span',{class:'ico'});
+      ico.innerHTML = homeIcons[cards.length]; // fixed decorative SVG only
+      const box = el('div',{class:'b68-card go st '+state,role:'button',tabindex:0},[
+        el('span',{class:'bdg',text:valid?labelsHome[state]:'ไม่มีข้อมูล'}),
+        el('h3',{},[ico,title]),el('div',{class:'v'},[value ?? '—',valid && unit && el('span',{class:'hm-unit',text:unit})]),
+        el('div',{class:'s'},valid?[note].flat():[])
+      ]);
+      if (valid && trend && series.length>1) {
+        const values=series.filter(r=>trend!=='mtd'||r.date.slice(0,7)===series.at(-1).date.slice(0,7)).map(r=>r[trend]);
+        const y=d3.scaleLinear().domain(d3.extent(values)).range([27,3]);
+        d3.select(box).append('svg').attr('class','sp').attr('viewBox','0 0 200 30').attr('preserveAspectRatio','none').attr('aria-hidden','true')
+          .append('path').attr('d',d3.line().x((_,i)=>i*200/Math.max(1,values.length-1)).y(v=>y(v))(values))
+          .attr('stroke','var(--b-blue)').attr('stroke-width',2).attr('fill','none');
+      }
+      box.onclick=drill;
+      box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();drill();}};
+      cards.push({state,box});
+      return (text,sub)=>{if(valid && ['bad','warn'].includes(state)) jobs.push({text,sub,drill,state});};
+    };
+    const delta = (v,pt=false)=>el('b',{class:tone(v),text:(v<0?'▼ ':v>0?'▲ ':'')+(pt?sg(v)+' pt':pc(v,1))});
+    for (const [r,name,field] of [[m,'ยอดขายสะสม','mtd'],[d,'ยอดขายวันล่าสุด','actual']]) {
+      const isMtd = field==='mtd';
+      const task = add(name+(isMtd?' MTD':''), r && (isMtd?n1:n2)(r.actual/1000),'ล้านบาท',
+        r && ['vs BG ',delta(r.pct_budget),' · vs LY ',delta(r.pct_ly)], gradeHome(-(r?.pct_budget??NaN),10),
+        ['sales','tb-sales',isMtd?'MTD':'Daily'],field);
+      if (r) task(name+'ต่ำกว่า BG '+n1(-r.pct_budget)+'%',isMtd?'ขาดอีก '+n1((r.budget-r.actual)/1000)+' ล้านบาท':'BG ของวัน '+n2(r.budget/1000)+' ล้านบาท');
+    }
+    const pace = add('ต้องขายต่อวันให้ถึง BG',need?.need_day!=null?n2(need.need_day/1000):null,'ล้าน/วัน',
+      need && 'ขายได้เฉลี่ย '+n2(need.avg_day/1000)+' ล้าน/วัน'+(uplift>0?' · ต้องเพิ่มอีก '+n0(uplift)+'%':''),
+      gradeHome(uplift,10),['sales','tb-need']);
+    if (need) pace('ต้องเร่งยอดขายเฉลี่ยต่อวันขึ้น '+n0(uplift)+'%','จาก '+n0(need.avg_day)+' เป็น '+n0(need.need_day)+' พันบาท/วัน');
+    const profit = add('Front Margin MTD',margin && n2(margin.actual)+'%','',
+      margin && ['BG '+n2(margin.budget)+'% · ส่วนต่าง ',delta(margin.var_budget,true)],gradeHome(-(margin?.var_budget??NaN),1),['sales','tb-margin']);
+    if (margin) profit('Margin ต่ำกว่า BG '+n2(-margin.var_budget)+' pt','MTD '+n2(margin.actual)+'% เทียบ BG '+n2(margin.budget)+'%');
+    const loss = add('Shrinkage Fresh MTD',shrink && n2(shrink.pct_sales)+'%','',
+      shrink && 'งบ '+n2(shrink.pct_budget)+'% · เสีย '+n2(Math.abs(shrink.shrink)/1e6)+' ล้านบาท',
+      gradeHome(shrink?.pct_budget-shrink?.pct_sales,0.2),['shrink','tb-shkbud']);
+    for (const name of ['KVI','Makro Mail']) {
+      const r = levels.find(r=>r.list===name);
+      const task=add('Service Level '+name,r && n1(r.service_level)+'%','',
+        r && 'ไม่มี Order '+n0(r.oos_not_on_order)+' · รอของ '+n0(r.oos_on_order),
+        r?.service_level==null?'info':r.service_level<95?'bad':r.service_level<98?'warn':'good',['service','tb-t2sum']);
+      if (r) task(name+' ขาด Stock '+n0(r.oos_not_on_order+r.oos_on_order)+' รายการ',n0(r.oos_not_on_order)+' รายการยังไม่มี Order');
+    }
+    const fix=add('สินค้า Stock ติดลบ',neg && n0(neg.count),'รายการ',neg && 'ยังไม่ปรับ '+n0(Math.abs(neg.open)),
+      gradeHome(Math.abs(neg?.open),1),['t5mu','tb-t5ngs']);
+    if (neg) fix('ปรับ Stock ติดลบ '+n0(Math.abs(neg.open))+' รายการ','มากสุด '+negs.filter(r=>r!==neg).sort((a,b)=>b.count-a.count).slice(0,3).map(r=>r.section+' '+n0(r.count)).join(' · '));
+    const order=add('Top 1000 ของหมด ไม่มี Order',top && n0(top.no_order),'รายการ',
+      top && 'ของหมด '+n0(top.zero_stock)+' · มี Order แล้ว '+n0(top.zero_on_order),gradeHome(top?.no_order,1),['t3top']);
+    if (top) order('สั่งสินค้า Top 1000 ที่หมดและไม่มี Order '+n0(top.no_order)+' รายการ',tops.filter(r=>r!==top).map(r=>r.code+' '+n0(r.no_order)).join(' · '));
+    add('Stock Cover Days',stockDays && n1(stockDays.days),'วัน',days.filter(r=>r!==stockDays).map(r=>SHORT[r.division]+' '+n1(r.days)).join(' · '),'info',['stock','tb-t5sd']);
+    const clear=add('Aging Critical + Obsolete',aging.length?n2(cost/1000):null,'ล้านบาท','รายการ '+n0(count),gradeHome(count,1),['stock','tb-aging']);
+    clear('เคลียร์สินค้า Aging Critical/Obsolete '+n0(count)+' รายการ','มูลค่า '+n2(cost/1000)+' ล้านบาท');
+    const bill=kpi['Avg Invoice Value MTD'];
+    add('บิลเฉลี่ย MTD',bill==null?null:n0(bill),'บาท','วันล่าสุด '+n0(kpi['Average Invoice Value']),'info',['sales','tb-cust']);
+    if (shrink) loss('Shrinkage Fresh เกินงบ',n2(shrink.pct_sales)+'% เทียบงบ '+n2(shrink.pct_budget)+'%');
+    sales.filter(r=>r.period==='MTD' && r.division!=='Total' && r.pct_budget<0).forEach(r=>{
+      jobs.push({text:r.division+' · ยอดขาย MTD '+pc(r.pct_budget,1)+' จาก BG',sub:'ขาด '+n2((r.budget-r.actual)/1000)+' ล้านบาท',
+        state:gradeHome(-r.pct_budget,10),drill:()=>openHomeDetail('sales','tb-sales','MTD',r.division)});
+    });
+    $('#cards-home').replaceChildren(...cards.map(c=>c.box));
+    $('#home-say').textContent = ['bad','warn','good'].map(k=>labelsHome[k]+' '+cards.filter(c=>c.state===k).length+' เรื่อง').join(' · ')+' · กดการ์ดเพื่อเปิดหน้ารายละเอียด';
+    jobs.sort((a,b)=>Number(a.state==='warn')-Number(b.state==='warn'));
+    const renderJobs = ()=>{
+      const list=$('#home-tasks');
+      list.replaceChildren(...jobs.slice(0,allTasks?jobs.length:6).map(j=>{
+        const b=el('button',{type:'button'},[j.text,el('small',{text:j.sub})]);
+        b.onclick=j.drill;
+        return el('li',{class:j.state},[b]);
+      }));
+      if (!jobs.length) list.append(el('li',{class:'ok',text:cards.some(c=>c.state==='good')?'ไม่มีเรื่องที่ต้องติดตามในข้อมูลที่โหลดได้':'รอข้อมูลรายงาน'}));
+      const btn=$('#home-more');
+      btn.hidden=jobs.length<=6;
+      btn.textContent=allTasks?'ย่อรายการ':'ดูทั้งหมด '+jobs.length+' เรื่อง';
+      btn.setAttribute('aria-expanded',String(allTasks));
+      btn.onclick=()=>{allTasks=!allTasks;renderJobs();};
+    };
+    renderJobs();
+    drawHomeChart(series);
+    searchHome();
+  }
+
+  function drawHomeChart(series) {
+    const box=$('#home-chart');
+    box.replaceChildren();
+    if (!series.length) {box.textContent='ยังไม่มีข้อมูลยอดขาย';return;}
+    const width=Math.max(box.clientWidth-16,series.length*48+68), height=244;
+    const x=d3.scaleBand().domain(series.map(r=>r.date)).range([58,width-10]).padding(.26);
+    const y=d3.scaleLinear().domain([0,d3.max(series,r=>Math.max(r.actual,r.budget))||1]).nice().range([207,12]);
+    const svg=d3.select(box).append('svg').attr('width',width).attr('height',height);
+    for(const tick of y.ticks(5)){
+      svg.append('line').attr('x1',54).attr('x2',width-6).attr('y1',y(tick)).attr('y2',y(tick)).attr('stroke','var(--b-line)');
+      svg.append('text').attr('x',48).attr('y',y(tick)+4).attr('text-anchor','end').text(n0(tick));
+    }
+    series.forEach(r=>{
+      const description=r.date+' · ยอดขาย '+n0(r.actual)+' · BG '+n0(r.budget)+' · ส่วนต่าง '+sg(r.actual-r.budget,0)+' พันบาท';
+      const g=svg.append('g').attr('transform','translate('+x(r.date)+',0)').attr('tabindex',0).attr('role','img').attr('aria-label',description);
+      g.append('rect').attr('width',x.bandwidth()).attr('height',230).attr('fill','transparent');
+      g.append('rect').attr('y',y(r.actual)).attr('height',Math.max(0,y(0)-y(r.actual))).attr('rx',3).attr('width',x.bandwidth())
+        .attr('fill',r.actual>=r.budget?'var(--b-up)':'var(--b-cy)');
+      g.append('line').attr('x1',-3).attr('x2',x.bandwidth()+3).attr('y1',y(r.budget)).attr('y2',y(r.budget)).attr('stroke','var(--b-down)').attr('stroke-width',3);
+      g.append('text').attr('x',x.bandwidth()/2).attr('y',229).attr('text-anchor','middle').text(r.date.slice(5).split('-').reverse().join('/'));
+      g.on('pointerenter focus click',()=>{$('#home-readout').textContent=description;});
+      if(r===series.at(-1)) $('#home-readout').textContent=description;
+    });
+    box.scrollLeft=box.scrollWidth;
+  }
+
+  // Load the larger item reports only after a user starts searching.
+  let homeIndex, selectedItem, lastSearch;
+  function searchHome() {
+    const q=$('#home-q').value.trim().toLowerCase(), list=$('#home-list'), detail=$('#home-item');
+    const empty=(node,text)=>node.replaceChildren(el('div',{class:'hm-empty',text}));
+    if (q.length<2) {
+      empty(list,'พิมพ์อย่างน้อย 2 ตัวอักษร');
+      empty(detail,'ยอดขาย Stock On Order Aging Shrink ของสินค้าในที่เดียว');
+      lastSearch=null;
+      return;
+    }
+    if(!homeIndex){
+      const fields=['sale','repl','top','aging','shrink'];
+      const sources=['t5_sale_item','t5_repl','t5_t1000','t5_aging_items','t3_shk_items'].map(id=>dash.data(id));
+      if(sources.some(s=>s.status==='loading')) {empty(list,'กำลังค้นหาสินค้า…');return;}
+      if(sources.some(s=>s.status!=='ok')) {empty(list,'โหลดข้อมูลสินค้าไม่ครบ กรุณาโหลดหน้าใหม่');return;}
+      homeIndex=new Map();
+      sources.forEach(({data},i)=>data.forEach(r=>{
+        const id=String(r.item??r.key);
+        if(!homeIndex.has(id)) homeIndex.set(id,{id,name:r.desc||r.name||id,division:r.division});
+        const row=homeIndex.get(id);
+        if (i===4) { if(Number.isFinite(r.cost_mtd)) row.shrink=(row.shrink??0)+r.cost_mtd; }
+        else row[fields[i]]=r;
+      }));
+    }
+    if(lastSearch===q) return;
+    lastSearch=q;
+    const hits=[...homeIndex.values()].filter(r=>r.id.includes(q)||r.name.toLowerCase().includes(q))
+      .sort((a,b)=>Number(b.id===q)-Number(a.id===q)||(b.sale?.cy??-Infinity)-(a.sale?.cy??-Infinity));
+    list.replaceChildren();
+    if(!hits.length){empty(list,'ไม่พบสินค้า');empty(detail,'ลองค้นหาด้วยชื่อหรือรหัสอื่น');return;}
+    function show(r) {
+      selectedItem=r.id;
+      for(const b of list.querySelectorAll('button')) b.setAttribute('aria-selected',String(b.dataset.item===r.id));
+      const s=r.sale, t=r.top, p=r.repl??t;
+      const change=s?.ly>0 && s.cy!=null ? pc(100*(s.cy/s.ly-1),1) : '—';
+      const pairs=[['ยอดขาย CY (บาท)',n0(s?.cy)],['ยอดขาย LY (บาท)',n0(s?.ly)],['vs LY',change],
+        ['Stock',n0(p?.stock)],['On Order',n0(p?.on_order)],['Stock Days',n1(p?.stock_day)],
+        ['ขายเฉลี่ย/วัน',n2(p?.avg28??t?.avg_qty)],['Shrink MTD (บาท)',n0(r.shrink)],['Aging (บาท)',n0(r.aging?.cost)]];
+      detail.replaceChildren(el('h3',{text:r.name}),el('div',{class:'s',text:['รหัส '+r.id,r.division,s?.cls_name??t?.cls_name,p?.supplier,p?.status].filter(Boolean).join(' · ')}),
+        el('div',{class:'hm-kv'},pairs.map(([key,v])=>el('div',{},[key,el('b',{text:v})]))));
+      if(t) detail.append(el('div',{class:'hm-fl'},[el('span',{class:'st info',text:'Top 1000 อันดับ '+n0(t.rank)})]));
+    }
+    const visible=hits.slice(0,100);
+    for(const r of visible) {
+      const b=el('button',{type:'button','data-item':r.id},[r.name,el('small',{text:r.id+' · '+r.division+' · ขาย '+n0(r.sale?.cy)+' บาท'})]);
+      b.onclick=()=>show(r); list.append(b);
+    }
+    if(hits.length>100) list.append(el('div',{class:'hm-empty',text:'แสดง 100 จาก '+n0(hits.length)+' รายการ · ระบุคำค้นเพิ่มเติม'}));
+    list.scrollTop=0;
+    show(visible.find(r=>r.id===selectedItem)??visible[0]);
+  }
+  $('#home-q').addEventListener('input',searchHome);
+
+
   function draw() {
     deptMap = null;
     const p = period();
@@ -3138,6 +3445,7 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
 
   function drawSection(pg, p) {
     page = pg;
+    if (page === 'home') drawHome();
     if (page === 'sales') drawSales(p);
     if (page === 'category') drawCategory(p);
     if (page === 'items') drawItems();
@@ -3167,7 +3475,7 @@ box-shadow: 0 6px 20px rgb(16 32 64 / .14); padding: 8px 12px; font-size: 13px; 
     if (T5[page]) drawT5(page);
   }
 
-  goTo(location.hash.slice(1) || 'sales', false, false);
+  goTo(location.hash.slice(1) || 'home', false, false);
   dash.onData(draw);
 })();
 </script>

@@ -27,6 +27,17 @@ export function githubClient(token,request=fetch,{tries=3,wait=ms=>new Promise(r
     return result;
   };
 }
+// Keep each report date once. A correction replaces the earlier amount in the same commit.
+export function appendSalesDay(previous,datasets) {
+  const rows=name=>JSON.parse(datasets.find(d=>d.name===name)?.content || '[]');
+  const date=rows('kpi.json').find(r=>r.metric==='Data date')?.value;
+  const sales=rows('sales.json');
+  const d=sales.find(r=>r.key==='Daily|Total'), m=sales.find(r=>r.key==='MTD|Total');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||![d?.actual,d?.budget,m?.actual].every(Number.isFinite)) return null;
+  const next=previous.filter(r=>r.date!==date);
+  next.push({date,actual:d.actual,budget:d.budget,mtd:m.actual});
+  return next.sort((a,b)=>a.date.localeCompare(b.date)).slice(-90);
+}
 export async function publishDatasets(api,datasets,summary,onProgress=()=>{}) {
   const head=(await api('/git/ref/heads/main')).object.sha;
   const commit=await api('/git/commits/'+head);
@@ -40,6 +51,13 @@ export async function publishDatasets(api,datasets,summary,onProgress=()=>{}) {
     if(byPath.get(d.name)!==sha) changed.push(d);
   }
   if(!changed.length) return {unchanged:true,commit:head};
+  const name='sales_history.json';
+  if(appendSalesDay([],datasets)) {
+    const sha=byPath.get(name);
+    const prior=sha ? JSON.parse(atob((await api('/git/blobs/'+sha)).content)) : [];
+    const content=JSON.stringify(appendSalesDay(prior,datasets),null,2)+'\n';
+    if(await gitBlobSha(content)!==sha) changed.push({name,content});
+  }
   const revision=crypto.randomUUID();
   const metadata={revision,publishedAt:new Date().toISOString(),groups:summary,files:datasets.map(d=>({name:d.name,rows:d.rows}))};
   changed.push({name:'data-release.json',content:JSON.stringify(metadata,null,2)+'\n'});

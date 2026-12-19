@@ -5,18 +5,18 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 import {planFiles,validateDatasets,gitBlobSha} from '../upload/import-core.mjs';
-import {githubClient,publishDatasets,waitForPublication} from '../upload/publish.mjs';
+import {appendSalesDay,githubClient,publishDatasets,waitForPublication} from '../upload/publish.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'upload/manifest.json')));
 
 test('retired workbooks are ignored when selecting a folder and no longer referenced by the dashboard', () => {
-  const retiredFiles = [{name: 'Top_4000.xlsx'}, {name: 'Sales_Hamper 2026.xlsm'}];
+  const retiredFiles = [{name: 'Top_4000.xlsx'}, {name: 'Sales_Hamper 2026.xlsm'}, {name:'3.%Item Shortage MTD.xlsx'}, {name:'ST68 Gone Forever Sales.xlsx'}, {name:'ST68 Sales Discontinue.xlsx'}];
   const activeFiles = [...new Set(manifest.groups.flatMap(group => group.patterns))]
     .map(pattern => ({name: pattern.replaceAll('*', '')}));
   const plan = planFiles([...activeFiles, ...retiredFiles], manifest.groups);
   assert.deepEqual(plan.missing, []);
   assert.deepEqual(plan.ignored, retiredFiles);
-  assert.equal(plan.assignments.length, 30);
+  assert.equal(plan.assignments.length, 27);
   for (const file of ['index.html', 'board/index.html', 'docs/index.html']) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     assert.doesNotMatch(html, /t5_t4000|t5_hamper|t5hamper/);
@@ -28,17 +28,17 @@ test('retired workbooks are ignored when selecting a folder and no longer refere
   const extractor = fs.readFileSync(path.join(root, 'build_topic5.py'), 'utf8');
   assert.doesNotMatch(extractor, /Top_4000|Sales_Hamper|t5_t4000|t5_hamper/);
 });
-test('recognizes all 30 workbook names, including Thai and mixed-case extensions',()=>{
+test('recognizes all 27 workbook names, including Thai and mixed-case extensions',()=>{
   const names=[...new Set(manifest.groups.flatMap(g=>g.patterns))].map(p=>({name:p.replaceAll('*','')}));
   const plan=planFiles(names,manifest.groups);
-  assert.equal(plan.assignments.length,30);assert.equal(plan.missing.length,0);assert.equal(plan.duplicates.length,0);
+  assert.equal(plan.assignments.length, 27);assert.equal(plan.missing.length,0);assert.equal(plan.duplicates.length,0);
   assert.equal(planFiles(names.slice(1),manifest.groups).missing.length,1);
   assert.equal(planFiles([...names,names[0]],manifest.groups).duplicates.length,1);
   assert.equal(planFiles([...names,{name:'~$'+names[0].name}],manifest.groups).duplicates.length,0);
 });
 test('all currently published datasets meet the import schema; reject missing/unexpected/bad payloads',()=>{
   const all=manifest.groups.flatMap(g=>g.outputs).map(name=>({name,content:fs.readFileSync(path.join(root,name),'utf8')}));
-  assert.equal(validateDatasets(all,manifest.groups,manifest.schemas).length,92);
+  assert.equal(validateDatasets(all,manifest.groups,manifest.schemas).length,74);
   assert.throws(()=>validateDatasets(all.slice(1),manifest.groups,manifest.schemas),/ไม่ครบ/);
   assert.throws(()=>validateDatasets([{name:'index.html',content:'[]'}],manifest.groups,manifest.schemas),/ไม่อยู่/);
   assert.throws(()=>validateDatasets([{name:'sales.json',content:'[{"bad":1}]'}],manifest.groups,manifest.schemas),/คอลัมน์/);
@@ -60,6 +60,14 @@ function fakeApi({same=false,failBlob=false,concurrent=false,lostReply=false}={}
     throw Error('Unexpected API call '+p);
   };return {api,calls};
 }
+test('sales chart uses report date, updates corrections and skips partial imports',()=>{
+  const previous=[{date:'2026-11-05',actual:100},{date:'2026-11-03',actual:20}];
+  const sales={name:'sales.json',content:JSON.stringify([{key:'Daily|Total',actual:95,budget:99},{key:'MTD|Total',actual:380}])};
+  const kpi={name:'kpi.json',content:JSON.stringify([{metric:'Data date',value:'2026-11-05'}])};
+  assert.equal(appendSalesDay(previous,[sales]),null);
+  assert.equal(appendSalesDay(previous,[kpi]),null);
+  assert.deepEqual(appendSalesDay(previous,[sales,kpi]),[previous[1],{date:'2026-11-05',actual:95,budget:99,mtd:380}]);
+});
 const data=()=>[{name:'sales.json',content:'[1]',rows:1}];
 test('publish updates one commit without force, retaining base tree',async()=>{
   const {api,calls}=fakeApi();const saved=await publishDatasets(api,data(),[]);

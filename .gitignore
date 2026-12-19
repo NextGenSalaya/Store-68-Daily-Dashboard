@@ -5,6 +5,7 @@
 !.gitignore
 !README.md
 !t5_drop_cust.json
+!sales_history.json
 !upload/
 !upload/**
 !tests/
