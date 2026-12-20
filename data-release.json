@@ -1,6 +1,6 @@
 {
-  "revision": "025eed10-3a92-457e-9201-eed40ead0aa0",
-  "publishedAt": "2026-12-19T01:15:22.379Z",
+  "revision": "d66d28ef-2499-43fe-9761-be7eb52ef911",
+  "publishedAt": "2026-12-20T00:49:33.621Z",
   "groups": [
     {
       "id": "ad",
@@ -8,45 +8,43 @@
       "files": 26,
       "rows": 660,
       "dates": [
-        "2026-12-18"
+        "2026-12-19"
       ]
     },
     {
       "id": "t2",
-      "name": "Service Level · KVI · O2O",
-      "files": 17,
-      "rows": 11215,
-      "dates": [
-        "2026-12-16"
-      ]
+      "name": "Service Level · KVI",
+      "files": 5,
+      "rows": 9793,
+      "dates": []
     },
     {
       "id": "t3",
       "name": "Fresh Food · Top 1000 · Shrinkage",
       "files": 14,
-      "rows": 29176,
+      "rows": 29492,
       "dates": [
-        "2026-12-18",
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-20"
       ]
     },
     {
       "id": "t4",
       "name": "Over Stock และ On Order",
       "files": 3,
-      "rows": 8708,
+      "rows": 8283,
       "dates": [
-        "2026-12-19"
+        "2026-12-20"
       ]
     },
     {
       "id": "t5",
       "name": "Stock · สินค้า · ลูกค้ารายคน และหัวข้อเสริม",
-      "files": 32,
-      "rows": 46088,
+      "files": 26,
+      "rows": 44775,
       "dates": [
-        "2026-12-18",
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-20"
       ]
     }
   ],
@@ -156,14 +154,6 @@
       "rows": 33
     },
     {
-      "name": "t2_ao_day.json",
-      "rows": 26
-    },
-    {
-      "name": "t2_ao_dim.json",
-      "rows": 17
-    },
-    {
       "name": "t2_items.json",
       "rows": 3004
     },
@@ -173,51 +163,11 @@
     },
     {
       "name": "t2_meta.json",
-      "rows": 3
-    },
-    {
-      "name": "t2_oos_today.json",
-      "rows": 247
+      "rows": 2
     },
     {
       "name": "t2_pack.json",
       "rows": 6491
-    },
-    {
-      "name": "t2_pick_dept.json",
-      "rows": 11
-    },
-    {
-      "name": "t2_pick_items.json",
-      "rows": 138
-    },
-    {
-      "name": "t2_pick_month.json",
-      "rows": 7
-    },
-    {
-      "name": "t2_short_breakdown.json",
-      "rows": 114
-    },
-    {
-      "name": "t2_short_by_day.json",
-      "rows": 17
-    },
-    {
-      "name": "t2_short_dept.json",
-      "rows": 18
-    },
-    {
-      "name": "t2_short_div.json",
-      "rows": 4
-    },
-    {
-      "name": "t2_short_items.json",
-      "rows": 766
-    },
-    {
-      "name": "t2_short_lines.json",
-      "rows": 56
     },
     {
       "name": "t2_summary.json",
@@ -237,11 +187,11 @@
     },
     {
       "name": "t3_ff_c52.json",
-      "rows": 1308
+      "rows": 1359
     },
     {
       "name": "t3_ff_items.json",
-      "rows": 6802
+      "rows": 7018
     },
     {
       "name": "t3_ff_sum.json",
@@ -269,7 +219,7 @@
     },
     {
       "name": "t3_shk_items.json",
-      "rows": 2452
+      "rows": 2501
     },
     {
       "name": "t3_top_items.json",
@@ -281,7 +231,7 @@
     },
     {
       "name": "t4_floor.json",
-      "rows": 5729
+      "rows": 5294
     },
     {
       "name": "t4_meta.json",
@@ -289,15 +239,15 @@
     },
     {
       "name": "t4_over.json",
-      "rows": 2977
+      "rows": 2987
     },
     {
       "name": "t5_ag_trend.json",
-      "rows": 3
+      "rows": 4
     },
     {
       "name": "t5_aging_items.json",
-      "rows": 767
+      "rows": 763
     },
     {
       "name": "t5_cat_cat.json",
@@ -312,40 +262,16 @@
       "rows": 9
     },
     {
-      "name": "t5_disc_day.json",
-      "rows": 11
-    },
-    {
-      "name": "t5_disc_items.json",
-      "rows": 25
-    },
-    {
-      "name": "t5_disc_sum.json",
-      "rows": 2
-    },
-    {
       "name": "t5_drop_item.json",
-      "rows": 2318
+      "rows": 2326
     },
     {
       "name": "t5_drop_type.json",
       "rows": 18
     },
     {
-      "name": "t5_gone_day.json",
-      "rows": 18
-    },
-    {
-      "name": "t5_gone_items.json",
-      "rows": 1381
-    },
-    {
-      "name": "t5_gone_sum.json",
-      "rows": 4
-    },
-    {
       "name": "t5_last3.json",
-      "rows": 600
+      "rows": 660
     },
     {
       "name": "t5_last3_sum.json",
@@ -357,19 +283,19 @@
     },
     {
       "name": "t5_mu13.json",
-      "rows": 625
+      "rows": 641
     },
     {
       "name": "t5_mu15.json",
-      "rows": 1065
+      "rows": 1100
     },
     {
       "name": "t5_nbs_items.json",
-      "rows": 49
+      "rows": 51
     },
     {
       "name": "t5_neg_items.json",
-      "rows": 81
+      "rows": 92
     },
     {
       "name": "t5_neg_sum.json",
@@ -377,11 +303,11 @@
     },
     {
       "name": "t5_recv30.json",
-      "rows": 113
+      "rows": 109
     },
     {
       "name": "t5_sale_item.json",
-      "rows": 18284
+      "rows": 18377
     },
     {
       "name": "t5_sd_dept.json",
@@ -393,11 +319,11 @@
     },
     {
       "name": "t5_shk_code.json",
-      "rows": 1970
+      "rows": 2000
     },
     {
       "name": "t5_soft.json",
-      "rows": 3
+      "rows": 4
     },
     {
       "name": "t5_t1000.json",
@@ -413,11 +339,11 @@
     },
     {
       "name": "t5_repl.json",
-      "rows": 12122
+      "rows": 11998
     },
     {
       "name": "t5_drop_cust.json",
-      "rows": 4480
+      "rows": 4483
     }
   ]
 }
