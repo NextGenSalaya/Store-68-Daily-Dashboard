@@ -1,14 +1,14 @@
 {
-  "revision": "1b3e7c22-2635-4c1c-a664-37a64989fc6a",
-  "publishedAt": "2026-12-25T01:07:14.201Z",
+  "revision": "4c9878fa-c003-4d70-8c34-1a9f441e36ee",
+  "publishedAt": "2026-12-26T00:51:39.403Z",
   "groups": [
     {
       "id": "ad",
       "name": "ยอดขาย ลูกค้า และภาพรวม",
       "files": 26,
-      "rows": 658,
+      "rows": 656,
       "dates": [
-        "2026-12-24"
+        "2026-12-25"
       ]
     },
     {
@@ -22,36 +22,36 @@
       "id": "t3",
       "name": "Fresh Food · Top 1000 · Shrinkage",
       "files": 14,
-      "rows": 30797,
+      "rows": 31275,
       "dates": [
-        "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-26"
       ]
     },
     {
       "id": "t4",
       "name": "Over Stock และ On Order",
       "files": 3,
-      "rows": 9404,
+      "rows": 9257,
       "dates": [
-        "2026-12-25"
+        "2026-12-26"
       ]
     },
     {
       "id": "t5",
       "name": "Stock · สินค้า · ลูกค้ารายคน และหัวข้อเสริม",
       "files": 26,
-      "rows": 45850,
+      "rows": 46004,
       "dates": [
-        "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-26"
       ]
     }
   ],
   "files": [
     {
       "name": "aging_items.json",
-      "rows": 27
+      "rows": 26
     },
     {
       "name": "aging_status.json",
@@ -143,7 +143,7 @@
     },
     {
       "name": "top4000.json",
-      "rows": 13
+      "rows": 12
     },
     {
       "name": "top_class.json",
@@ -175,7 +175,7 @@
     },
     {
       "name": "t3_c20_items.json",
-      "rows": 11322
+      "rows": 11371
     },
     {
       "name": "t3_c20_month.json",
@@ -183,15 +183,15 @@
     },
     {
       "name": "t3_c20_names.json",
-      "rows": 3752
+      "rows": 3761
     },
     {
       "name": "t3_ff_c52.json",
-      "rows": 1508
+      "rows": 1465
     },
     {
       "name": "t3_ff_items.json",
-      "rows": 7127
+      "rows": 7159
     },
     {
       "name": "t3_ff_sum.json",
@@ -219,7 +219,7 @@
     },
     {
       "name": "t3_shk_items.json",
-      "rows": 3460
+      "rows": 3891
     },
     {
       "name": "t3_top_items.json",
@@ -231,7 +231,7 @@
     },
     {
       "name": "t4_floor.json",
-      "rows": 6411
+      "rows": 6262
     },
     {
       "name": "t4_meta.json",
@@ -239,15 +239,15 @@
     },
     {
       "name": "t4_over.json",
-      "rows": 2991
+      "rows": 2993
     },
     {
       "name": "t5_ag_trend.json",
-      "rows": 4
+      "rows": 5
     },
     {
       "name": "t5_aging_items.json",
-      "rows": 756
+      "rows": 751
     },
     {
       "name": "t5_cat_cat.json",
@@ -263,7 +263,7 @@
     },
     {
       "name": "t5_drop_item.json",
-      "rows": 2300
+      "rows": 2291
     },
     {
       "name": "t5_drop_type.json",
@@ -271,7 +271,7 @@
     },
     {
       "name": "t5_last3.json",
-      "rows": 612
+      "rows": 535
     },
     {
       "name": "t5_last3_sum.json",
@@ -283,19 +283,19 @@
     },
     {
       "name": "t5_mu13.json",
-      "rows": 635
+      "rows": 650
     },
     {
       "name": "t5_mu15.json",
-      "rows": 1081
+      "rows": 1087
     },
     {
       "name": "t5_nbs_items.json",
-      "rows": 44
+      "rows": 46
     },
     {
       "name": "t5_neg_items.json",
-      "rows": 89
+      "rows": 67
     },
     {
       "name": "t5_neg_sum.json",
@@ -303,11 +303,11 @@
     },
     {
       "name": "t5_recv30.json",
-      "rows": 85
+      "rows": 95
     },
     {
       "name": "t5_sale_item.json",
-      "rows": 18852
+      "rows": 18959
     },
     {
       "name": "t5_sd_dept.json",
@@ -319,11 +319,11 @@
     },
     {
       "name": "t5_shk_code.json",
-      "rows": 2535
+      "rows": 2702
     },
     {
       "name": "t5_soft.json",
-      "rows": 9
+      "rows": 10
     },
     {
       "name": "t5_t1000.json",
@@ -339,11 +339,11 @@
     },
     {
       "name": "t5_repl.json",
-      "rows": 12159
+      "rows": 12114
     },
     {
       "name": "t5_drop_cust.json",
-      "rows": 4522
+      "rows": 4525
     }
   ]
 }
